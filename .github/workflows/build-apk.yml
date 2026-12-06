@@ -26,8 +26,11 @@ jobs:
         with:
           gradle-version: '8.9'
 
+      - name: Extract project from uploaded ZIP
+        run: unzip -o MyStudy-overlay-build.zip -d .
+
       - name: Extract and patch original app assets
-        run: python3 scripts/extract_and_patch.py MyStudy-overlay-build.zip app/src/main/assets
+        run: python3 scripts/extract_and_patch.py MyStudy-playstore.aab app/src/main/assets
 
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
